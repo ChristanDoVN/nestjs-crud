@@ -8,6 +8,13 @@ import { AppService } from './app.service';
 
 import { ProductsModule } from './modules/products/products.module';
 
+import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
+
+import { GraphQLModule } from '@nestjs/graphql';
+
+import { join } from 'path';
+import {CategoryModule} from "./modules/category/category.module";
+
 @Module({
   imports: [
     TypeOrmModule.forRoot({
@@ -28,6 +35,15 @@ import { ProductsModule } from './modules/products/products.module';
     }),
 
     ProductsModule,
+    CategoryModule,
+
+    GraphQLModule.forRoot<ApolloDriverConfig>({
+      driver: ApolloDriver,
+
+      autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
+
+      playground: true,
+    }),
   ],
 
   controllers: [AppController],

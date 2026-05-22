@@ -11,7 +11,6 @@ export class ProductsController {
     createProduct(
         @Body('input') body: HasuraActionDto
     ): Promise<object> {
-        console.log(body);
         return this.productsService.create(
             body.productInput
         );

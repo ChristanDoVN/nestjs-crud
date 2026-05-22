@@ -4,10 +4,14 @@ import { ProductsResolver } from './products.resolver';
 import { ProductsController } from './products.controller';
 import {Product} from "./entities/product.entity";
 import { TypeOrmModule } from '@nestjs/typeorm';
+import {Category} from "../category/entities/category.entity";
 
 @Module({
   imports: [
-    TypeOrmModule.forFeature([Product]),
+    TypeOrmModule.forFeature([
+        Product,
+        Category
+    ]),
   ],
   providers: [ProductsResolver, ProductsService],
   controllers: [ProductsController],
