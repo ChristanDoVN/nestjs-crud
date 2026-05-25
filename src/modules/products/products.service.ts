@@ -15,7 +15,6 @@ export class ProductsService {
     ) {
     }
 
-
     async create(
         createProductInput: CreateProductInput,
     ): Promise<Product> {
